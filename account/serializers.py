@@ -12,9 +12,9 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def validate(self, data):
         if data['password'] != data['password2']:
-            raise serializers.ValidationError('Пароли не совпадают')
+            raise serializers.ValidationError
         if User.objects.filter(username=data['username']).exists():
-            raise serializers.ValidationError('Такой username уже существует')
+            raise serializers.ValidationError
         return data
 
     def create(self, validated_data):
