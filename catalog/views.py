@@ -25,26 +25,11 @@ class CategoryCreateAPIView(generics.CreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
-
-
+    
 class CategoryDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAdminUser]
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
-
-class CategoryCreateAPIView(generics.CreateAPIView):
-    permission_classes = [IsAdminUser]
-    queryset = Category.objects.all()
-    serializer_class = CategorySerializer
-
-
-
-class CategoryDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    permission_classes = [IsAdminUser]
-    queryset = Category.objects.all()
-    serializer_class = CategorySerializer
-
-
 
 # ===== SUPPLIER =====
 
@@ -79,8 +64,6 @@ class SupplierAdminViewSet(viewsets.ModelViewSet):
             supplier.save()
             return Response({'message': 'Supplier restored successfuly'})
         return Response({'error': 'Supplier is not founded or is not deleted'}, status=status.HTTP_404_NOT_FOUND)
-
-
 
 
 # ===== PRODUCT =====
@@ -150,7 +133,7 @@ class ProductUpdateDeleteAPIView(APIView):
         if product is None:
             return Response({'error': 'Product not found'}, status=status.HTTP_404_NOT_FOUND)
         product.delete()
-        return Response({'message': 'Product deleted successfully'})
+        return Response({'message': 'Product deleted successfully'}, status=status.HTTP_200_OK)
 
 
 
@@ -159,8 +142,6 @@ class WarehouseCreateShowAPIView(generics.ListCreateAPIView):
     serializer_class = WarehouseSerializer
     queryset = Warehouse.objects.all()
 
-    
-    
 class WarehouseUpdateDeleteAPIView(generics.RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = WarehouseSerializer
@@ -222,8 +203,9 @@ class StockInCreateListAPIView(APIView):
             stock.save()
         else:
             Stock.objects.create(product=product, warehouse=warehouse, quantity=quantity, total_price=quantity * product.price)
-            serializer.save(created_by=request.user)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+
+        serializer.save(created_by=request.user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 
@@ -254,4 +236,3 @@ class StockOutCreateShowAPIView(APIView):
         
         serializer.save(created_by=request.user)
         return Response(serializer.data, status=status.HTTP_200_OK)
-        return Response({'message': 'Product deleted successfully'}, status=status.HTTP_200_OK)
