@@ -18,6 +18,15 @@ urlpatterns = [
     path('products/', ProductListAPIView.as_view()),
     path('products/create/', ProductCreateAPIView.as_view()),
     path('products/<int:pk>/', ProductDetailAPIView.as_view()),
+    path('products/<int:pk>/edit/', ProductUpdateDeleteAPIView.as_view()),
     path('products/<int:pk>/update/', ProductUpdateDeleteAPIView.as_view()),
 
+    path('warehouses/', WarehouseCreateShowAPIView.as_view()),
+    path('warehouses/<int:pk>/', WarehouseUpdateDeleteAPIView.as_view()),
+
+    path('stock/', StockShowAPIVew.as_view()),
+    path('stock/<int:pk>/', StockShowbyIDAPIVew.as_view()),
+
+    path('stock_in/', StockInCreateListAPIView.as_view()),
+    path('stock_out/', StockOutCreateShowAPIView.as_view()),
 ]

@@ -60,6 +60,7 @@ class Stock(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     warehouse = models.ForeignKey(Warehouse, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=0)
+    total_price = models.DecimalField(max_digits=15, decimal_places=2, default=0)
     
     def __str__(self):
         return f"{self.product} - {self.warehouse}: {self.quantity}"
