@@ -162,7 +162,7 @@ class StockShowAPIVew(APIView):
             stocks = stocks.filter(warehouse_id=warehouse)
     
         if low_stock == "true":
-            stocks = stocks.filter(quantity__lt=5)
+            stocks = stocks.filter(quantity__lt=3)
         serializer = StockSerializer(stocks, many=True)
         return Response(serializer.data)
 

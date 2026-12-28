@@ -1,9 +1,9 @@
 from django.urls import path, include
 from .views import *
-from rest_framework.routers import DefaultRouter
+from rest_framework.routers import SimpleRouter
 
 
-router = DefaultRouter()
+router = SimpleRouter()
 router.register('suppliers', SupplierListViewSet, basename='supplier')
 router.register('admin/suppliers', SupplierAdminViewSet, basename='admin-supplier')
 
